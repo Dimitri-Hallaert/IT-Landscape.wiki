@@ -1,4 +1,4 @@
-Docker is een software voor het maken en runnen van containers. Het laat toe om applicaties te draaien in hun eigen geisoleerde "containers". Hierdeoor hebben zee geen directe toegang tot de rest van het systeem of andere applicaties. 
+Docker is een software voor het maken en runnen van containers. Het laat toe om applicaties te draaien in hun eigen geisoleerde "containers". Hierdeoor hebben ze geen directe toegang tot de rest van het systeem of andere applicaties. 
 Containers delen de kernel van het Operating System (OS) van de host. Daardoor werken applicaties binnen een container op vrijwel elk systeem dus hetzelfde.
 
 ## Voor Docker
