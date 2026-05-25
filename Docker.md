@@ -23,6 +23,13 @@ Containers bieden dus extra voordelen bovenop de voordelen van Virtuele Machines
 ![vergelijking VMs en Containers](https://wac-cdn.atlassian.com/dam/jcr:92adde69-f728-4cfc-8bab-ba391c25ae58/SWTM-2060_Diagram_Containers_VirtualMachines_v03.png?cdnVersion=1374)
 Bron: [Atlassian](https://www.atlassian.com/microservices/cloud-computing/containers-vs-vms)
 
+### Huidige toepassingen
+Vandaag de dag is Docker de standaard in de software-industrie. Hieronder enkele voorbeelden van toepassingen waar containers vaak voor gebruikt worden:
+* CI/CD pipelines: voor het automatiseren van testing in verschillende environments (DEV, TST, PROD) door één keer een image te builden en deze te runnen in alle environments
+* Cloud migration: Het containeren van een oude applicaties om ze makkelijk te runnen op cloud platforms
+* Schaalbare web-applicaties: Op momenten met een groot verkeer kunnen er snel nieuwe containers opgezet worden
+* Lokale ontwikkelingsomgevingen: Developers kunnen snel aan een project meewerken, zonder dat ze zelf handmatig databases moeten opzetten of programmeertalen moeten installeren op hun systeem
+
 ## Docker installatie
 
 Om Docker te kunnen gebruiken heeft een systeem Docker Engine nodig. Op Linux systemen kan dit rechtstreeks geïnstalleerd worden. Voor Windows en MacOS gaat dit enkel via Docker Desktop. In deze wiki toon ik hoe je Docker Desktop kan installeren op een Windows systeem.
