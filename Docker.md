@@ -139,7 +139,8 @@ Wanneer applicaties complexer worden bestaan ze vaak uit verschillende component
 Docker Compose is een tool waarmee je applicaties met meerdere containers kunt beheren. In plaats van elke container appart te moeten starten, maak je een `docker-compose.yaml` bestand aan die een configuratie bevat om alle containers in één commando te kunnen opstarten.
 Zo'n bestand zou er als volgt kunnen uitzien:
 
-```version: '3.8'
+```
+version: '3.8'
 
 services:
   web:
@@ -152,7 +153,8 @@ services:
       - redis
 
   redis:
-    image: "redis:alpine"```
+    image: "redis:alpine"
+```
 
 Hier wordt er een redis-database gekoppeld aan een webapplicatie. Om deze `docker-compose.yaml` uit te voeren en de containers te starten gebruik je het commando `docker compose up` met eventueel een -d optie om het detached te runnen.
 
