@@ -166,3 +166,4 @@ Hier wordt er een redis-database gekoppeld aan een webapplicatie. Om deze `docke
 - [How to enable WSL](https://www.supportyourtech.com/articles/how-to-enable-wsl-in-windows-11-a-step-by-step-guide/)
 - [Medium: Docker From Basics to Real-World Use Cases](https://medium.com/@abbaskhizar/docker-from-basics-to-real-world-use-cases-e3d18fe9b8d0)
 - [GeeksForGeeks: What is Dockerfile](https://www.geeksforgeeks.org/cloud-computing/what-is-dockerfile/)
+- [Docker: How compose works](https://docs.docker.com/compose/intro/compose-application-model/)
