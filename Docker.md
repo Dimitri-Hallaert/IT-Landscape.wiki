@@ -58,7 +58,7 @@ Het is echter een goed idee om ook de commando's te kennen in het geval dat een 
 
 **In de voorbeeldcommando's worden veranderlijke delen getoond met <>. Onder de commando's staat telkens een uitleg wat er op die plaats moet staan**
 
-### Aanmaken en starten van containers
+### Aanmaken van containers
 Voor het aanmaken van een Docker container heb je een Dockerfile nodig. Deze Dockerfile gebruik je voor het aanmaken van een image en die image wordt gebruikt bij het aanmaken van een container.
 
 #### Docker build
@@ -76,6 +76,13 @@ Dit commando start een image op in een nieuwe container:
 optie -d draait de container op de achtergrond zodat de terminal vrij blijft
 optie -p koppelt een poort van je eigen systeem `<host_port>` met een poort binnen de container `<container_port>`
 optie --name geeft je container een `<naam>`
+
+### Managen van containers
+Eens je containers hebt aangemaakt op je systeem kan je ze met volgende commando's managen
+
+#### Containers oplijsten
+Met commando `docker ps` lijst je al de actieve containers op. Optie -a kan worden meegegeven om ook alle niet actieve containers op te lijsten:
+<img width="600" height="151" alt="image" src="https://github.com/user-attachments/assets/9d471ea3-298a-47f4-b240-e48f97dc716b" />
 
 
 
