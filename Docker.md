@@ -89,6 +89,8 @@ Met commando `docker ps` lijst je al de actieve containers op. Optie -a kan word
 `docker start <container_id>` start een container met de gegeven id op en `docker stop <container_id>` stopt een container.
 _Tip: gebruik `docker ps -a` om makkelijk id's van containers terug te vinden_
 
+<img width="1355" height="114" alt="image" src="https://github.com/user-attachments/assets/2d9339cf-9203-40b1-b22e-5251ef479014" />
+
 
 
 
