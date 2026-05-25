@@ -1,4 +1,5 @@
-Docker is een software voor het maken en runnen van containers. Het laat toe om applicaties te draaien in hun eigen geisoleerde "containers". Hierdeoor hebben ze geen directe toegang tot de rest van het systeem of andere applicaties. 
+![Docker logp](https://logos-world.net/wp-content/uploads/2021/02/Docker-Logo.png)
+Docker is een software voor het maken en runnen van containers. Het laat toe om applicaties te draaien in hun eigen geisoleerde "containers". Hierdoor hebben ze geen directe toegang tot de rest van het systeem of andere applicaties. 
 Containers delen de kernel van het Operating System (OS) van de host. Daardoor werken applicaties binnen een container op vrijwel elk systeem dus hetzelfde.
 
 ## Voor Docker
@@ -6,9 +7,44 @@ Voor Docker de standaard werd runde servers applicaties op hun eigen systeem. Di
 
 ### Virtual Machines
 Een Virtual Machine (VM) is een emulatie van een computer systeem binnen een ander systeem. Een VM heeft zijn eigen OS die volledig afzonderlijk is van die van de Host Server. Op een Host Server kan je meerder VM's hebben die elk een eigen applicatie draaien. Dit zorgt ervoor dat als een applicatie een van de VM's crasht, dat de andere VM's verder kunnen draaien en dus niet elke applicatie op de server down is.
-Met zo'n Virtual Machines voorkom je ook het probleem van Dedicated Servers. Dit is wanneer je een server koopt om er dan maar een applicatie op te runnen. In dat geval gebruik je maar een klein deel van de resources van de server en betaal je dus veel geld voor een applicatie. Met Virtual Machines kan je dus op een server meerdere applicaties runnen en de resources ten volle benutten.
+Met zo'n Virtual Machines voorkom je ook het probleem van Dedicated Servers. Dit is wanneer je een server koopt om er dan maar één applicatie op te runnen. In dat geval gebruik je maar een klein deel van de resources van de server en betaal je dus veel geld voor een applicatie. Met Virtual Machines kan je dus op een server meerdere applicaties runnen en de resources ten volle benutten.
 
 Virtual Machines brengen echter een aantal nadelen met zich mee. Het is een onefficient gebruik van resources aangezieen er een heel ander OS moet draaien op je systeem, De opstarttijd van een applicatie is langer aangezien er elke keer een heel systeem moet opstarten alvorens de applicatie kan starten, Wil je een nieuwe applicatie opstarten dan moet je een nieuwe VM aanmaken wat tijd, opslag en RAM kost, bovendien zijn de bestanden voor VM's ook groot wat het overzetten naar andere servers minder makkelijk maakt.
 Om deze nadelen op te lossen kwamen er containers
 
-### Containers
+### Docker Containers
+Containers doen aan virtualisatie op het niveau van het besturingssysteem. In plaats van telkens een volledige OS te draaien, delen alle containers op een systeem de kernel van de host. Containers blijven wel steeds van elkaar geïsoleerd. Het feit dat niet elke container ook een volledige OS met zich mee moet dragen maakt ze enorm lichtgewicht wat een hoop voordelen biedt:
+* Consistentie: Een container runt op elk systeem hetzelfde
+* Efficiëntie: Containers zijn lichter dan VM's en je kan er dus meer draaien op een server
+* Isolatie: Als één container crasht hebben de andere containers op dezelfde server daar geen last van
+* Schaalbaarheid: Omdat containers zo efficiënt en snel zijn kunnen er ook heel snel nieuwe containers opgestart worden om bijvoorbeeld een plotselinge verhoging van verkeer te compenseren
+
+Containers bieden dus extra voordelen bovenop de voordelen van Virtuele Machines. In onderstaande afbeelding wordt er een grafische voorstelling gegeven van het verschil in architectuur tussen het gebruik van Virtuele Machines en containers.
+![vergelijking VMs en Containers](https://wac-cdn.atlassian.com/dam/jcr:92adde69-f728-4cfc-8bab-ba391c25ae58/SWTM-2060_Diagram_Containers_VirtualMachines_v03.png?cdnVersion=1374)
+Bron: [Atlassian](https://www.atlassian.com/microservices/cloud-computing/containers-vs-vms)
+
+## Docker installatie
+
+Om Docker te kunnen gebruiken heeft een systeem Docker Engine nodig. Op Linux systemen kan dit rechtstreeks geïnstalleerd worden. Voor Windows en MacOS gaat dit enkel via Docker Desktop. In deze wiki toon ik hoe je Docker Desktop kan installeren op een Windows systeem.
+De installatie gebeurt via een installer die men kan vinden op de [officiële Docker website](https://docs.docker.com/desktop/setup/install/windows-install/)
+
+Docker desktop maakt gebruik van Linux. Om het te gebruiken op Windows moet je dus eerst Windows Subsystem for Linux (WSL) aanzetten in je Windows settings. De volgende stappen tonen hoe je WSL aanzet en de Docker Desktop installer runt:
+1. Zoek in het startmenu van windows naar "Turn Windows features on or off"
+<img width="364" height="61" alt="image" src="https://github.com/user-attachments/assets/cf3e44dc-c1e2-4201-897a-b59df0ec0c43" />
+
+2. Zoek in deze window naar Windows Subsystem for Linux en vink het aan:
+<img width="300" height="269" alt="image" src="https://github.com/user-attachments/assets/f5e2c66f-0dd7-4eef-a00d-960852215f36" />
+
+3. Herstart je computer
+4. Eens dat WSL aan staat kan je de installer runnen
+5. Vink tijdens de installatie de optie "Use WSL 2 instead of Hyper-V" aan
+<img width="542" height="243" alt="image" src="https://github.com/user-attachments/assets/f0298a02-2885-4eb7-a00b-c08238826098" />
+
+6. Na een succesvolle installatie kan je op "close" klikken (eventueel je systeem heropstarten als dit gevraagd wordt) en Docker Desktop starten
+
+## Het gebruiken van Docker
+
+
+## Docker container aanmaken
+Om een Docker container aan te maken heb je een Dockerfile nodig. Dit is een soort recept dat instructies bevat om de container te bouwen. Hierin vermeld je bijvoorbeeld van welk besturingssysteem je wilt starten, installeer deze dependencies,...
+Eens je deze Dockerfile build 
