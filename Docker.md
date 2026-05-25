@@ -66,7 +66,7 @@ Om een image te maken van een Dockerfile gebruik je het commando docker build:
 
 `docker build -t <tag> <Dockerfile>`
 
-Met optie -t kan je zelf een <tag> schrijven die dan als "human-readable name" gebruikt wordt voor jouw container. Bij <Dockerfile> geef je de locatie van jouw Dockerfile of . in het geval dat de terminal zich al in de juiste directory bevindt.
+Met optie -t kan je zelf een `<tag>` schrijven die dan als "human-readable name" gebruikt wordt voor jouw container. Bij `<Dockerfile>` geef je de locatie van jouw Dockerfile of . in het geval dat de terminal zich al in de juiste directory bevindt.
 
 #### Docker run
 Dit commando start een image op in een nieuwe container:
@@ -74,8 +74,8 @@ Dit commando start een image op in een nieuwe container:
 `docker run -d -p <host_port>:<container_port> --name <naam>`
 
 optie -d draait de container op de achtergrond zodat de terminal vrij blijft
-optie -p koppelt een poort van je eigen systeem <host_port> met een poort binnen de container <container_port>
-optie --name geeft je container een <naam>
+optie -p koppelt een poort van je eigen systeem `<host_port>` met een poort binnen de container `<container_port>`
+optie --name geeft je container een `<naam>`
 
 
 
