@@ -82,7 +82,13 @@ Eens je containers hebt aangemaakt op je systeem kan je ze met volgende commando
 
 ### Containers oplijsten
 Met commando `docker ps` lijst je al de actieve containers op. Optie -a kan worden meegegeven om ook alle niet actieve containers op te lijsten:
+
 <img width="600" height="151" alt="image" src="https://github.com/user-attachments/assets/9d471ea3-298a-47f4-b240-e48f97dc716b" />
+
+### Starten en stoppen van containers
+`docker start <container_id>` start een container met de gegeven id op en `docker stop <container_id>` stopt een container.
+_Tip: gebruik `docker ps -a` om makkelijk id's van containers terug te vinden_
+
 
 
 
