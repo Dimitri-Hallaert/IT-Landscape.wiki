@@ -100,10 +100,62 @@ _Tip: gebruik `docker ps -a` om makkelijk id's van containers terug te vinden_
 ### Images verwijderen
 `docker rmi <image_id>` verwijdert een image.
 
+### Container logs bekijken
+Het commando `docker logs <container_id>` toont de console-output van een bepaalde container wat handig is voor het opsporen van bugs.
 
-# Docker container aanmaken
-Om een Docker container aan te maken heb je een Dockerfile nodig. Dit is een soort recept dat instructies bevat om de container te bouwen. Hierin vermeld je bijvoorbeeld van welk besturingssysteem je wilt starten, welke dependencies geïnstalleerd moeten worden,...
-Eens je deze Dockerfile build 
+
+# Dockerfile
+Om een Docker container aan te maken heb je een Dockerfile nodig. Dit is een soort recept dat instructies bevat om de image te bouwen. Hierin vermeld je bijvoorbeeld van welk besturingssysteem je wilt starten, welke dependencies geïnstalleerd moeten worden,...
+Eens je deze Dockerfile build
+
+## Voorbeeld
+Het volgende voorbeeld toont een Dockerfile voor een simpele Node.js webapplicatie met telkens een korte uitleg bij elke regel
+
+```
+# 1. Bepaal de basis-image
+FROM node:18-alpine
+
+# 2. Stel de werkmap in binnen de container
+WORKDIR /app
+
+# 3. Kopieer package-bestanden voor de dependencies
+COPY package*.json ./
+
+# 4. Voer een commando uit om de dependencies te installeren
+RUN npm install
+
+# 5. Kopieer de rest van de broncode naar de container
+COPY . .
+
+# 6. Documenteer op welke poort de container intern luistert
+EXPOSE 3000
+
+# 7. Het uiteindelijke commando dat start zodra de container opstart
+CMD ["node", "server.js"]
+```
+# Docker Compose
+Wanneer applicaties complexer worden bestaan ze vaak uit verschillende componenten. Zo heeft een applicatie misschien zowel een frontend als een backend en een database. Het handmatig moeten opstarten van al deze apparte componenten wordt snel vervelend. Hiervoor bestaat er Docker Compose.
+
+Docker Compose is een tool waarmee je applicaties met meerdere containers kunt beheren. In plaats van elke container appart te moeten starten, maak je een `docker-compose.yaml` bestand aan die een configuratie bevat om alle containers in één commando te kunnen opstarten.
+Zo'n bestand zou er als volgt kunnen uitzien:
+
+```version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/code
+    depends_on:
+      - redis
+
+  redis:
+    image: "redis:alpine"```
+
+Hier wordt er een redis-database gekoppeld aan een webapplicatie. Om deze `docker-compose.yaml` uit te voeren en de containers te starten gebruik je het commando `docker compose up` met eventueel een -d optie om het detached te runnen.
+
 
 # Bronnen
 - [Atlassian: Containers vs VMs](https://www.atlassian.com/microservices/cloud-computing/containers-vs-vms)
@@ -111,3 +163,4 @@ Eens je deze Dockerfile build
 - [Docker: Install docker desktop](https://docs.docker.com/desktop/setup/install/windows-install/)
 - [How to enable WSL](https://www.supportyourtech.com/articles/how-to-enable-wsl-in-windows-11-a-step-by-step-guide/)
 - [Medium: Docker From Basics to Real-World Use Cases](https://medium.com/@abbaskhizar/docker-from-basics-to-real-world-use-cases-e3d18fe9b8d0)
+- [GeeksForGeeks: What is Dockerfile](https://www.geeksforgeeks.org/cloud-computing/what-is-dockerfile/)
