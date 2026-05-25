@@ -1,4 +1,4 @@
-#Wat is MogoDB en NoSQL?
+# Wat is MogoDB en NoSQL?
 MongoDB is een van de populairste NoSQL (Not Only SQL) databases ter wereld. In tegenstelling tot relationele databases zoals SQL server is MongoDB een document-oriented database.
 Data wordt opgeslagen in zogenaamde BSON files. Dit betekent dat niet elk document in dezelfde collectie dezelfde velden moet hebben.
 NoSQL databases zoals MongoDB hebben dus een aantal voordelen:
@@ -13,13 +13,105 @@ MongoDB wordt meestal ingezet in situaties waar data snel verandert of waar enor
 - Real-time Analytics: Het loggen van gebruikersgedrag op websites
 
 # Installatie via Docker container (zonder GUI)
+
+## 1. Container opstarten
 Om via Docker een container met MongoDB te gebruiken kunnen we het volgende commando runnen in een terminal om een container aan te maken
 
-`docker run -d \
-  --name simpele_mongodb \
-  -e MONGO_INITDB_ROOT_USERNAME=admin \
-  -e MONGO_INITDB_ROOT_PASSWORD=secretpassword \
-  -p 27017:27017 \
-  mongo:latest`
+```
+docker run -d --name simpele_mongodb -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=secretpassword -p 27017:27017 mongo:latest
+```
 
-Met dit commando maak je een container genaamd simpele_mongodb en stel je meteen ook de admin en het wachtwoord in. Ook worden de 
+Met dit commando maak je een container genaamd simpele_mongodb en stel je meteen ook de admin en het wachtwoord in. Ook wordt poort 27017 op je eigen systeem gelinkt met dat van de container.
+
+<img width="800" height="232" alt="image" src="https://github.com/user-attachments/assets/c83ad6c5-f396-480d-8a5c-c4087c60eb24" />
+
+## 2. Verbinden via Mongo Shell
+Nu de database draait, willen we erin kunnen werken. MongoDB heeft een ingebouwde command-line tool genaamd mongosh (Mongo Shell). We kunnen via Docker deze shell binnen de draaiende container openen met volgend commando:
+
+```
+docker exec -it simpele_mongodb mongosh -u admin -p secretpassword
+```
+
+In de terminal zien we nu dit:
+
+<img width="800" height="363" alt="image" src="https://github.com/user-attachments/assets/dffe0cc4-90b8-4ceb-a01a-631a80a1d25a" />
+
+Dit betekent dat je bent ingelogd in de databaseomgeving
+
+## 3. Enkele basiscommando's in mongosh
+Eens in mongosh kunnen we data aanmaken en opvragen
+
+### Lijst databases op
+`show dbs`
+
+Toont een lijst van alle huidige databases op de server
+
+<img width="288" height="122" alt="image" src="https://github.com/user-attachments/assets/f35aa13e-20ca-48c5-bbbf-b39afd368fc4" />
+
+### Nieuwe database aanmaken en selecteren
+`use test_database`
+
+Als de database nog niet bestaat wordt deze automatisch aangemaakt
+
+<img width="403" height="61" alt="image" src="https://github.com/user-attachments/assets/b74e55f6-a0b0-4ac8-9327-71cb03fcc9fa" />
+
+### Data toevoegen
+Om een document toe te voegen aan een collectie gebruik je
+```
+db.testCollectie.insertOne({
+  stringField: "Dit is een testfield",
+  nummerField: 2,
+  booleanField: true
+})
+```
+Indien de collectie `testCollectie` nog niet bestaat wordt deze aangemaakt en wordt er één document aan toegevoegd.
+
+<img width="720" height="287" alt="image" src="https://github.com/user-attachments/assets/b56cb3f2-01c4-458f-89f6-9e8ce435f661" />
+
+Om meerder documenten tegelijk toe te voegen kan volgend commando gebruikt worden
+```
+db.testCollectie.insertMany([
+  { name: "Trigger Happy", element: "Tech" },
+  { name: "Gill Grunt", element: "Water" }
+])
+```
+
+<img width="668" height="337" alt="image" src="https://github.com/user-attachments/assets/54ec7bc9-9053-4628-bb49-5bb54f5f00ca" />
+
+### Data opvragen
+Om data op te vragen gebruiken we het .find() commando
+```
+db.testCollectie.find()
+```
+Dit commando toont al de documenten in `testCollectie`
+
+<img width="666" height="566" alt="image" src="https://github.com/user-attachments/assets/4f532a15-acbe-495b-8f29-eb6e97b45351" />
+
+Hier dus de drie documenten die we net hebben aangemaakt.
+
+Met een leeg `find()` commando krijg je alle documenten te zien. Je kan ook tussen de haakjes van het commando een querry meegeven:
+
+```
+db.testCollectie.find({element: "Tech"})
+```
+Dit commando zal enkel documenten tonen die voldoen aan de querry
+
+<img width="784" height="256" alt="image" src="https://github.com/user-attachments/assets/46388ff9-a136-45fe-8b5a-cb84205ce6e8" />
+
+Hier dus enkel documenten waar het element "Tech" is
+
+### Data verwijderen
+Wil je data verwijderen? Dan je gebruik je het `deleteOne` of `deleteMany` commando
+```
+db.testCollectie.deleteOne({element: "Tech"})
+```
+Het `deleteOne` commando zal het eerste document vinden dat voldoet aan de querry en dit verwijderen. Het `deleteMany` verwijdert al de documenten die aan de querry voldoen.
+
+<img width="856" height="90" alt="image" src="https://github.com/user-attachments/assets/590f137a-79a5-4d45-8c3d-5f3238a7454d" />
+
+Als we nu gaan kijken naar al de documenten (met het `find()` commando) in onze collectie zien we dat dit object verwijdert is
+
+<img width="672" height="431" alt="image" src="https://github.com/user-attachments/assets/7bbf041b-054f-4e1e-83fc-616607b829bf" />
+
+## De shell afsluiten
+Om terug uit de mongosh shell te gaan gebruik je simpelweg `exit`. Zo kom je terug terecht in de terminal van je eigen computer
