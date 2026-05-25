@@ -88,5 +88,12 @@ Met commando `docker ps` lijst je al de actieve containers op. Optie -a kan word
 
 
 ## Docker container aanmaken
-Om een Docker container aan te maken heb je een Dockerfile nodig. Dit is een soort recept dat instructies bevat om de container te bouwen. Hierin vermeld je bijvoorbeeld van welk besturingssysteem je wilt starten, installeer deze dependencies,...
+Om een Docker container aan te maken heb je een Dockerfile nodig. Dit is een soort recept dat instructies bevat om de container te bouwen. Hierin vermeld je bijvoorbeeld van welk besturingssysteem je wilt starten, welke dependencies geïnstalleerd moeten worden,...
 Eens je deze Dockerfile build 
+
+## Bronnen
+[Atlassian: Containers vs VMs](https://www.atlassian.com/microservices/cloud-computing/containers-vs-vms)
+[Docker: What is a container](https://www.docker.com/resources/what-container/)
+[Docker: Install docker desktop](https://docs.docker.com/desktop/setup/install/windows-install/)
+[How to enable WSL](https://www.supportyourtech.com/articles/how-to-enable-wsl-in-windows-11-a-step-by-step-guide/)
+[Medium: Docker From Basics to Real-World Use Cases](https://medium.com/@abbaskhizar/docker-from-basics-to-real-world-use-cases-e3d18fe9b8d0)
