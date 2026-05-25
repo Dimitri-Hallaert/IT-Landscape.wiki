@@ -115,3 +115,5 @@ Als we nu gaan kijken naar al de documenten (met het `find()` commando) in onze 
 
 ## De shell afsluiten
 Om terug uit de mongosh shell te gaan gebruik je simpelweg `exit`. Zo kom je terug terecht in de terminal van je eigen computer
+
+# Installatie via Docker Compose (MongoDB + GUI)
