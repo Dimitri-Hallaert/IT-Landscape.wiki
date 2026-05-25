@@ -51,6 +51,7 @@ Docker desktop maakt gebruik van Linux. Om het te gebruiken op Windows moet je d
 
 ## Het gebruiken van Docker
 Docker Desktop heeft een handige UI om containers op jouw systeem te managen.
+
 <img width="600" height="266" alt="image" src="https://github.com/user-attachments/assets/7b28cd86-bd85-44b9-ac53-3d0b2472e752" />
 
 
@@ -89,10 +90,15 @@ Met commando `docker ps` lijst je al de actieve containers op. Optie -a kan word
 `docker start <container_id>` start een container met de gegeven id op en `docker stop <container_id>` stopt een container.
 _Tip: gebruik `docker ps -a` om makkelijk id's van containers terug te vinden_
 
-<img width="1355" height="114" alt="image" src="https://github.com/user-attachments/assets/2d9339cf-9203-40b1-b22e-5251ef479014" />
+<img width="600" height="50" alt="image" src="https://github.com/user-attachments/assets/2d9339cf-9203-40b1-b22e-5251ef479014" />
 
+### Containers verwijderen
+`docker rm <container_id>` verwijdert een niet actieve container
 
+<img width="600" height="27" alt="image" src="https://github.com/user-attachments/assets/1bfe7cea-7c59-4235-952e-ae5362ede299" />
 
+### Images verwijderen
+`docker rmi <image_id>` verwijdert een image.
 
 
 # Docker container aanmaken
@@ -100,8 +106,8 @@ Om een Docker container aan te maken heb je een Dockerfile nodig. Dit is een soo
 Eens je deze Dockerfile build 
 
 # Bronnen
-[Atlassian: Containers vs VMs](https://www.atlassian.com/microservices/cloud-computing/containers-vs-vms)
-[Docker: What is a container](https://www.docker.com/resources/what-container/)
-[Docker: Install docker desktop](https://docs.docker.com/desktop/setup/install/windows-install/)
-[How to enable WSL](https://www.supportyourtech.com/articles/how-to-enable-wsl-in-windows-11-a-step-by-step-guide/)
-[Medium: Docker From Basics to Real-World Use Cases](https://medium.com/@abbaskhizar/docker-from-basics-to-real-world-use-cases-e3d18fe9b8d0)
+- [Atlassian: Containers vs VMs](https://www.atlassian.com/microservices/cloud-computing/containers-vs-vms)
+- [Docker: What is a container](https://www.docker.com/resources/what-container/)
+- [Docker: Install docker desktop](https://docs.docker.com/desktop/setup/install/windows-install/)
+- [How to enable WSL](https://www.supportyourtech.com/articles/how-to-enable-wsl-in-windows-11-a-step-by-step-guide/)
+- [Medium: Docker From Basics to Real-World Use Cases](https://medium.com/@abbaskhizar/docker-from-basics-to-real-world-use-cases-e3d18fe9b8d0)
