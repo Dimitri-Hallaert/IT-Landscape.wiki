@@ -50,6 +50,34 @@ Docker desktop maakt gebruik van Linux. Om het te gebruiken op Windows moet je d
 6. Na een succesvolle installatie kan je op "close" klikken (eventueel je systeem heropstarten als dit gevraagd wordt) en Docker Desktop starten
 
 ## Het gebruiken van Docker
+Docker Desktop heeft een handige UI om containers op jouw systeem te managen.
+<img width="600" height="266" alt="image" src="https://github.com/user-attachments/assets/7b28cd86-bd85-44b9-ac53-3d0b2472e752" />
+
+
+Het is echter een goed idee om ook de commando's te kennen in het geval dat een server of een ander systeem geen GUI heeft om containers te managen. In dit deel van de wiki toon ik enkele basis commando's die je helpen bij het opzetten en managen van containers.
+
+**In de voorbeeldcommando's worden veranderlijke delen getoond met <>. Onder de commando's staat telkens een uitleg wat er op die plaats moet staan**
+
+### Aanmaken en starten van containers
+Voor het aanmaken van een Docker container heb je een Dockerfile nodig. Deze Dockerfile gebruik je voor het aanmaken van een image en die image wordt gebruikt bij het aanmaken van een container.
+
+#### Docker build
+Om een image te maken van een Dockerfile gebruik je het commando docker build:
+
+`docker build -t <tag> <Dockerfile>`
+
+Met optie -t kan je zelf een <tag> schrijven die dan als "human-readable name" gebruikt wordt voor jouw container. Bij <Dockerfile> geef je de locatie van jouw Dockerfile of . in het geval dat de terminal zich al in de juiste directory bevindt.
+
+#### Docker run
+Dit commando start een image op in een nieuwe container:
+
+`docker run -d -p <host_port>:<container_port> --name <naam>`
+
+optie -d draait de container op de achtergrond zodat de terminal vrij blijft
+optie -p koppelt een poort van je eigen systeem <host_port> met een poort binnen de container <container_port>
+optie --name geeft je container een <naam>
+
+
 
 
 ## Docker container aanmaken
