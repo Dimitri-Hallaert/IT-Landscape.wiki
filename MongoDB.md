@@ -117,3 +117,83 @@ Als we nu gaan kijken naar al de documenten (met het `find()` commando) in onze 
 Om terug uit de mongosh shell te gaan gebruik je simpelweg `exit`. Zo kom je terug terecht in de terminal van je eigen computer
 
 # Installatie via Docker Compose (MongoDB + GUI)
+Als je niet telkens met commando's wilt werken kan je naast de database ook een Graphic User Interface (GUI) gebruiken. Hier gebruiken we Mongo Express, een beheersoftware speciaal voor MongoDB.
+
+Om de installatie te doen van zowel de MongoDB database en de GUI gebruiken we Docker Compose.
+
+## 1. Configuratie
+Maak op je PC een nieuwe folder aan en maak in deze folder een `docker-compose.yml` bestand aan. Open de folder in een text-editor zoals Visual Studio Code en voeg het volgende toe aan het `docker-compose.yml` bestand:
+
+```
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mijn_mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: secretpassword
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  mongo-express:
+    image: mongo-express:latest
+    container_name: mijn_mongo_express
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: secretpassword
+      ME_CONFIG_MONGODB_URL: mongodb://admin:secretpassword@mongodb:27017/
+    depends_on:
+      - mongodb
+
+volumes:
+  mongodb_data:
+```
+
+Zo worden zowel de database als de beheersoftware gedefinieerd en aan elkaar gelinkt. Ook word er een Docker Volume aangemaakt zodat data behouden blijft tussen het stoppen en starten van de container.
+
+## 2. Containers opstarten
+Open in deze map (die je net aanmaakte) een terminal en voer het `docker compose up -d` commando uit om alles te downloaden en op te starten
+
+<img width="800" height="137" alt="image" src="https://github.com/user-attachments/assets/52ddab32-bb1d-4bd9-aae3-b952500b7b15" />
+
+## 3. Gebruik van Mongo Express
+In onze Docker Compose configuratie hebben we Mongo Express gekoppeld aan poort 8081. Om toegang te krijgen tot de beheersoftware kunnen we in een browser dus naar http://localhost:8081 gaan. Hier wordt je gevraagd om een username en password te geven. Aangezien we in onze `docker-compose.yml` geen wachtwoord opzetten voor Mongo Express kan je hier inloggen met de default user van Mongo Express:
+username: `admin`
+password: `pass`
+
+Je krijgt het Mongo Express dashboard te zien:
+
+<img width="800" height="436" alt="image" src="https://github.com/user-attachments/assets/f982e029-08f9-4644-b073-f41bc64359be" />
+
+Hier kan je makkelijk via de interface databases aanmaken.
+
+<img width="800" height="284" alt="image" src="https://github.com/user-attachments/assets/cf4d7621-2bcf-44c3-b809-50e9dadee678" />
+
+collecties toevoegen
+
+<img width="800" height="138" alt="image" src="https://github.com/user-attachments/assets/81075d70-26ba-4f6e-9f89-b5196f7a372a" />
+
+en documenten beheren
+
+<img width="800" height="220" alt="image" src="https://github.com/user-attachments/assets/d3b05f16-0e99-493d-b478-7956d8291ef7" />
+
+<img width="800" height="650" alt="image" src="https://github.com/user-attachments/assets/30469de0-8135-4fb2-bac2-aeb21d576995" />
+
+<img width="800" height="112" alt="image" src="https://github.com/user-attachments/assets/c62f9615-4ca2-4054-bd87-9973219c8d44" />
+
+Je kan ook gemakkelijk querry's uitvoeren
+
+<img width="800" height="223" alt="image" src="https://github.com/user-attachments/assets/a58e56be-70c2-4b5e-8c70-9529e7c9b26d" />
+
+
+
+
+
