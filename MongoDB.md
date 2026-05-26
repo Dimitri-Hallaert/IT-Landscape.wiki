@@ -193,6 +193,24 @@ Je kan ook gemakkelijk querry's uitvoeren
 
 <img width="800" height="223" alt="image" src="https://github.com/user-attachments/assets/a58e56be-70c2-4b5e-8c70-9529e7c9b26d" />
 
+# Beheer
+## Back-ups
+In het beheer van data is het belangrijk om back-ups te maken. Met het `mongodump` commando wordt een volledige backup gemaakt van de database:
+```
+docker exec mijn_mongodb mongodump --username admin --password secretpassword --out /mongodb/backup
+```
+
+<img width="800" height="94" alt="image" src="https://github.com/user-attachments/assets/50d1178f-c363-4f3a-a0fd-a705ea9830f6" />
+
+Deze backup is nu opgeslagen binnenin de container. Om deze over te zetten naar je eigen computer kan je het volgende commando gebruiken:
+```
+docker cp mijn_mongodb:/mongodb/backup ./backup
+```
+In de folder backup, die is aangemaakt op de plaats waar de terminal geopend was, zien we nu de backup staan
+
+<img width="800" height="111" alt="image" src="https://github.com/user-attachments/assets/e67d47a9-d1f7-4299-b4f9-62374aa68baf" />
+
+
 
 
 
