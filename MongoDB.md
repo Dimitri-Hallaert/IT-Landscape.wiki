@@ -101,7 +101,7 @@ Dit commando zal enkel documenten tonen die voldoen aan de querry
 Hier dus enkel documenten waar het element "Tech" is
 
 ### Data verwijderen
-Wil je data verwijderen? Dan je gebruik je het `deleteOne` of `deleteMany` commando
+Wil je data verwijderen? Dan gebruik je het `deleteOne` of `deleteMany` commando
 ```
 db.testCollectie.deleteOne({element: "Tech"})
 ```
