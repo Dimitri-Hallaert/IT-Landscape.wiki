@@ -218,5 +218,13 @@ volumes:
 ```
 Hierdoor wordt data opgeslagen in een permanente Volume op de harde schijf van de computer die de containers draait. Als je dus de container stopt wordt er geen data verloren en zal de data nog aanwezig zijn de volgende keer dat je de container terug start
 
+# Bronnen
+- [Docker hub: Official MongoDB image](https://hub.docker.com/_/mongo/)
+- [Docker Hub: Official Mongo-Express image](https://hub.docker.com/_/mongo-express/)
+- [Medium: NoSQL, MongoDB, Mongo Express, and Docker](https://medium.com/javarevisited/nosql-mongodb-mongo-express-and-docker-d6a4355ff395)
+- [MongoDB: NoSQL explained](https://www.mongodb.com/resources/basics/databases/nosql-explained)
+- [MongoDB: CRUD operations](https://www.mongodb.com/docs/manual/crud/)
+- [Docker: Volumes documentatie](https://docs.docker.com/engine/storage/volumes/)
+- [MongoDB: Backup using mongodump](https://www.mongodb.com/docs/manual/core/backups/#back-up-with-mongodump)
 
 
