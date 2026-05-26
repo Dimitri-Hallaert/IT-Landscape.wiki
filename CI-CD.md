@@ -145,13 +145,9 @@ Na een succesvolle run is de Docker image beschikbaar. Je vind deze terug onder 
 
 <img width="800" height="420" alt="image" src="https://github.com/user-attachments/assets/4a219dcb-759d-4278-ab5f-53d9e5cdeb65" />
 
-De image staat nu op Github Container Registry en kan door iedereen met toegang aan de repository opgestart worden met `docker pull ghcr.io/dimitri-hallaert/it-landscape:main`
+De image staat nu op Github Container Registry en kan door iedereen met toegang aan de repository opgehaald worden met `docker pull ghcr.io/dimitri-hallaert/it-landscape:main`
 
 <img width="800" height="160" alt="image" src="https://github.com/user-attachments/assets/ca66a0f9-f9a8-4f6e-bd38-3ca75bdb10db" />
-
-
-
-
 
 
 # Bronnen:
