@@ -151,6 +151,7 @@ De image staat nu op Github Container Registry en kan door iedereen met toegang 
 
 
 # Bronnen:
+- [Github: Understanding Github Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions)
 - [Jetbrains: Benefits of CI/CD](https://www.jetbrains.com/teamcity/ci-cd-guide/benefits-of-ci-cd/)
 - [Docker: Getting started app](https://docs.docker.com/get-started/workshop/02_our_app/)
 - [Github: publish images to github packages](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images#publishing-images-to-github-packages)
