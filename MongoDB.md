@@ -210,8 +210,13 @@ In de folder backup, die is aangemaakt op de plaats waar de terminal geopend was
 
 <img width="800" height="111" alt="image" src="https://github.com/user-attachments/assets/e67d47a9-d1f7-4299-b4f9-62374aa68baf" />
 
-
-
+# Docker Volumes
+Een Docker container is vluchtig. Als de container verwijdert wordt, wordt ook alle data die erin zit verwijdert. Om dit te voorkomen gebruikten we in het voorgaande voorbeeld Docker Volumes
+```
+volumes:
+  mongodb_data:
+```
+Hierdoor wordt data opgeslagen in een permanente Volume op de harde schijf van de computer die de containers draait. Als je dus de container stopt wordt er geen data verloren en zal de data nog aanwezig zijn de volgende keer dat je de container terug start
 
 
 
