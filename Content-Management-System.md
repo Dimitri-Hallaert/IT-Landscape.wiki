@@ -1,17 +1,17 @@
 ![WordPress-logo](https://logos-world.net/wp-content/uploads/2020/10/WordPress-Logo.png)
 
 # WordPress
-WordPress is 's werelds meest populaire Content Management System en in deze guid wordt het gebruikt voor het maken van een online CV. WordPress is initieel ontworpen als een blogplatform en is uitgegroeid tot een Content Management System.
+WordPress is 's werelds meest populaire Content Management System en in deze guide wordt het gebruikt voor het maken van een online CV. WordPress is initieel ontworpen als een blogplatform en is uitgegroeid tot een volwaardig Content Management System.
 
 ## Waarom WordPress
-Ik koos voor WordPress omdat het de meest gebruikte CMS is wereldwijd. Het heeft een officiële docker ondersteuning en een hoop documentatie en gratis thema's die mij zullen helpen bij het designen van een CV.
+Ik koos voor WordPress omdat het het meest gebruikte CMS is wereldwijd. Het heeft een officiële Docker-ondersteuning en een hoop documentatie en gratis thema's die mij zullen helpen bij het ontwerpen van een CV.
 
 ## Belangrijkste concepten
 - WordPress is geschreven in PHP en maakt standaard gebruik van een MySQL database voor het opslaan van content, gebruikers en instellingen
 - Gutenberg Editor: De standaard pagina-bouwer van WordPress werkt met blokken
 
 ## Populaire websites
-WordPress wordt wereldwijd in 43% van websites gebruikt. Een aantal bekende voorbeelden zijn:
+WordPress wordt wereldwijd door 43% van alle websites gebruikt. Een aantal bekende voorbeelden zijn:
 - The Walt Disney Company
 - New York Times
 - Microsoft
@@ -22,9 +22,9 @@ Omdat WordPress afhankelijk is van een database om te kunnen werken, moeten er t
 
 ## 1. Configuratie aanmaken
 
-Maak een nieuwe map aan op uw computer bv: `cv-website` en maak daarin een bestand `docker-compose.yml`. Plaats volgende inhoud in het bestand:
+Maak een nieuwe map aan op je computer (bijv. `cv-website`) en maak daarin een bestand `docker-compose.yml`. Plaats volgende inhoud in het bestand:
 
-```
+```yaml
 version: '3.8'
 
 services:
@@ -63,11 +63,11 @@ Met deze Docker Compose file start je zowel een MySQL database op als WordPress 
 
 ## 2. Containers opstarten
 
-Open een terminal in de map die je net aanmaakte en voor het volgende commando uit:
+Open een terminal in de map die je net aanmaakte en voer het volgende commando uit:
 
 `docker compose up -d`
 
-De images voor MySQL en WordPress worden gedownload en op de achtergrond opgestart
+De images voor MySQL en WordPress worden gedownload en op de achtergrond opgestart.
 
 <img width="600" height="111" alt="image" src="https://github.com/user-attachments/assets/c4b7a324-9243-4754-a86c-6d17e59d4a44" />
 
@@ -77,7 +77,7 @@ Navigeer in een browser naar http://localhost:8000 . Je krijgt dit scherm te zie
 
 <img width="800" height="457" alt="image" src="https://github.com/user-attachments/assets/b058415e-84ad-4702-9af0-dfd61d020232" />
 
-Kies een taal en click op continue. Voer een site titel en gebruikersgegevens in:
+Kies een taal en klik op continue. Voer een sitetitel en gebruikersgegevens in:
 
 <img width="800" height="436" alt="image" src="https://github.com/user-attachments/assets/8ea69605-0415-46eb-b28c-90919677e9a5" />
 
@@ -93,24 +93,24 @@ Bij problemen tijdens de installatie kan je volgende bronnen raadplegen:
 Deze lokale installatie van WordPress kan nu gebruikt worden om onze CV-website te maken.
 
 ## Custom thema
-Om WordPress tot zijn volste te benutten en de CV een mooie layout te geven heb ik een custom thema ingesteld. Dit kan je doen door naar `Appearance -> Themes` te gaan.
+Om WordPress ten volle te benutten en het CV een mooie layout te geven heb ik een custom thema ingesteld. Dit kan je doen door naar `Appearance -> Themes` te gaan.
 
 <img width="800" height="448" alt="image" src="https://github.com/user-attachments/assets/fe0c67bf-f6f1-4658-a497-a0f02d640175" />
 
-Hier kan je op `add theme` klikken om om te browsen in een gigantische collectie aan thema's. Ik koos voor deze CV-website voor het thema `Mavix resume`
+Hier kan je op `add theme` klikken om te browsen in een gigantische collectie aan thema's. Ik koos voor deze CV-website voor het thema `Mavix resume`
 
 <img width="525" height="479" alt="image" src="https://github.com/user-attachments/assets/fd7a6f15-a271-4284-b7aa-a284b7d9232d" />
 
-Click op install om het toe te voegen aan jouw geïnstalleerde thema's en klik vervolgens op activate om het in te stellen als jouw websites thema.
+klik op install om het toe te voegen aan jouw geïnstalleerde thema's en klik vervolgens op activate om het in te stellen als jouw website-thema.
 
 <img width="800" height="434" alt="image" src="https://github.com/user-attachments/assets/4d40de3e-3f09-4745-b05b-0e4fd882d9ec" />
 
 ## Gekozen Thema customizen
-Eens je het thema geïnstalleerd hebt kan je op de customize knop klikken om het thema aan te passen. Hier kan je vanalles aanpassen tot het eruit ziet zoals je wilt.
+Zodra je het thema geïnstalleerd hebt kan je op de customize knop klikken om het thema aan te passen. Hier kan je van alles aanpassen tot het eruit ziet zoals je wilt.
 
 <img width="800" height="436" alt="image" src="https://github.com/user-attachments/assets/d3d63b1d-45f1-4a39-b065-7d4834b8a1d9" />
 
-Eens je al de aanpassingen hebt gemaakt die je wilt maken mag je niet vergeten op publish te drukken. Vervolgens kan je vanuit het dashboard linksboven over je username hoveren en klikken op visit site om de site te bekijken zoals hij aan de gebruiker getoond zal worden
+Zodra je al de aanpassingen hebt gemaakt die je wilt maken mag je niet vergeten op 'publish' te klikken. Vervolgens kan je vanuit het dashboard linksboven over je username hoveren en klikken op visit site om de site te bekijken zoals hij aan de gebruiker getoond zal worden.
 
 <img width="800" height="436" alt="image" src="https://github.com/user-attachments/assets/37046893-550f-4da8-ad47-dc1a413e9a6c" />
 
