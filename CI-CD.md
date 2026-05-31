@@ -1,3 +1,5 @@
+![Github Actions logo](https://codefresh.io/wp-content/uploads/2023/06/1_GitHub_Actions_logo.png)
+
 # Wat is CI/CD?
 CI/CD staat voor Continuous Integration en Continuous Deployment (of Delivery). Het is een methode die helpt applicaties sneller op te leveren door het automatiseren van het build-, test- en releaseproces.
 
