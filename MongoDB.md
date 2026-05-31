@@ -1,3 +1,5 @@
+![MongoDB logo](https://dbdb.io/media/logos/MongoDB_Logo_FullColor_RGB.png)
+
 # Wat is MongoDB en NoSQL?
 MongoDB is een van de populairste NoSQL (Not Only SQL) databases ter wereld. In tegenstelling tot relationele databases zoals SQL Server is MongoDB een document-geörienteerde database.
 Data wordt opgeslagen in zogenaamde BSON files. Dit betekent dat niet elk document in dezelfde collectie dezelfde velden moet hebben.
